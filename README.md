@@ -4,6 +4,8 @@
 
 **Dental membership plans, sold and renewed on the practice's own WordPress site.**
 
+> **Early version.** Chairside's tests run on a real WordPress, but this release hasn't yet been tried with a live Stripe account. Please try it on a staging site first, and [open an issue](../../issues) if something doesn't work.
+
 ## What it does
 
 - **Plans:** yearly or monthly price, a price per extra family member, and benefits such as
