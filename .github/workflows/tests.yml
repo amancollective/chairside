@@ -1,0 +1,51 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+        db: [sqlite, mysql]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      WP_TESTS_DB: ${{ matrix.db }}
+      WP_TESTS_DB_PASSWORD: root
+      WP_TESTS_DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, pdo_sqlite, sqlite3, intl, gd, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer test-env
+      - run: composer test
+      - name: Check PHP 7.4 compatibility
+        if: matrix.php == '8.3' && matrix.db == 'sqlite'
+        run: composer compat
+      - name: Build the installable zip
+        if: matrix.php == '8.3' && matrix.db == 'sqlite'
+        run: bash bin/build-zip.sh
+      - uses: actions/upload-artifact@v4
+        if: matrix.php == '8.3' && matrix.db == 'sqlite'
+        with:
+          name: chairside-zip
+          path: dist/chairside.zip

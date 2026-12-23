@@ -1,0 +1,32 @@
+{
+    "name": "amancollective/chairside",
+    "description": "Chairside, a WordPress plugin.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "johnpbloch/wordpress-core": "7.2.*",
+        "wp-phpunit/wp-phpunit": "7.2.*",
+        "yoast/phpunit-polyfills": "^4.0",
+        "phpunit/phpunit": "^9.6",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-env": "bash bin/install-test-env.sh",
+        "compat": "phpcs -p --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php --ignore=vendor/*,tests/.content/* .",
+        "zip": "bash bin/build-zip.sh"
+    }
+}
